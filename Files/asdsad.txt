@@ -1,0 +1,7 @@
+Student No.: 21
+Full Name: asd, asd, d.
+Program: BS Computer Science
+Gender: Male
+Age: 23
+Birthday: 2025-10-15
+Contact No.: 23232

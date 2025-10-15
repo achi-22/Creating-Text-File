@@ -64,6 +64,7 @@ namespace Creating_Text_File
 
         private void Register_Click(object sender, EventArgs e)
         {
+         
             string studentNo = txtStudentNo.Text;
             string lastName = txtLastName.Text;
             string firstName = txtFirstName.Text;
@@ -86,18 +87,38 @@ namespace Creating_Text_File
             $"Contact No.: {contactNo}"
     };
 
-            string docPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-            string filePath = Path.Combine(docPath, studentNo + ".txt");
-
             try
             {
-                File.WriteAllLines(filePath, lines);
-                MessageBox.Show("Registration info saved successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                string projectRoot = Directory.GetParent(Application.StartupPath).Parent.Parent.FullName;
+                string folderPath = Path.Combine(projectRoot, "Files");
+
+
+                if (!Directory.Exists(folderPath))
+                    Directory.CreateDirectory(folderPath);
+
+                string filePath = Path.Combine(folderPath, FrmFileName.SetFileName);
+
+
+                using (StreamWriter writer = new StreamWriter(filePath, true))
+                {
+                    foreach (string line in lines)
+                    {
+                        writer.WriteLine(line);
+                    }
+                }
+
+                MessageBox.Show("Registration saved successfully to:\n" + filePath,
+                    "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error saving file: " + ex.Message);
+                MessageBox.Show("Error saving registration: " + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+
+            this.Close();
         }
     }
+    
 }

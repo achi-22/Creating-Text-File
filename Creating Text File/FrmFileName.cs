@@ -22,6 +22,8 @@ namespace Creating_Text_File
         {
             SetFileName = txtFileName.Text + ".txt";
             this.Close();
+            FrmRegistration registration = new FrmRegistration();
+            registration.Show();
         }
     }
 }

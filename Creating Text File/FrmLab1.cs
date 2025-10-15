@@ -23,17 +23,33 @@ namespace Creating_Text_File
             FrmFileName fileNameForm = new FrmFileName();
             fileNameForm.ShowDialog();
 
+            FrmRegistration regForm = new FrmRegistration();
+            regForm.ShowDialog();
+
             string getInput = txtInput.Text;
+            if (string.IsNullOrWhiteSpace(FrmFileName.SetFileName))
+            {
+                MessageBox.Show("No filename entered. file not created.", "warning");
+                return;
+            }
 
             string docPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            string filepath = Path.Combine(docPath, FrmFileName.SetFileName);
 
-            using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, FrmFileName.SetFileName)))
+            try
             {
-                outputFile.WriteLine(getInput);
-                Console.WriteLine(getInput);
+                using (StreamWriter writer = new StreamWriter(filepath))
+                {
+                    writer.WriteLine(getInput);
 
-                MessageBox.Show("File Created Successfully in My Documents Folder" +  "\n" + docPath + "\\" +  FrmFileName.SetFileName);
+                    MessageBox.Show("File Created Successfully in My Documents Folder" + "\n" + docPath + "\\" + FrmFileName.SetFileName);
+                }
             }
+            catch ( Exception ex)
+            {
+                MessageBox.Show($"Error wwriting file:\n{ex.Message}", "Error");
+            }
+
         }
     }
 }
