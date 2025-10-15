@@ -96,6 +96,7 @@
             this.Register.TabIndex = 37;
             this.Register.Text = "Register";
             this.Register.UseVisualStyleBackColor = false;
+            this.Register.Click += new System.EventHandler(this.Register_Click);
             // 
             // label8
             // 

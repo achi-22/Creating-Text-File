@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -59,6 +60,44 @@ namespace Creating_Text_File
         private void FrmRegistration_Load(object sender, EventArgs e)
         {
 
+        }
+
+        private void Register_Click(object sender, EventArgs e)
+        {
+            string studentNo = txtStudentNo.Text;
+            string lastName = txtLastName.Text;
+            string firstName = txtFirstName.Text;
+            string middleInitial = txtMiddleName.Text;
+            string program = cbProgram.Text;
+            string gender = cbGender.Text;
+            string age = txtAge.Text;
+            string birthday = datePickerBirtday.Value.ToString("yyyy-MM-dd");
+            string contactNo = txtContactNo.Text;
+
+            string fullName = $"{lastName}, {firstName}, {middleInitial}.";
+
+            string[] lines = {
+            $"Student No.: {studentNo}",
+            $"Full Name: {fullName}",
+            $"Program: {program}",
+            $"Gender: {gender}",
+            $"Age: {age}",
+            $"Birthday: {birthday}",
+            $"Contact No.: {contactNo}"
+    };
+
+            string docPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            string filePath = Path.Combine(docPath, studentNo + ".txt");
+
+            try
+            {
+                File.WriteAllLines(filePath, lines);
+                MessageBox.Show("Registration info saved successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error saving file: " + ex.Message);
+            }
         }
     }
 }

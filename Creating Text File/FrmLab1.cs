@@ -31,6 +31,8 @@ namespace Creating_Text_File
             {
                 outputFile.WriteLine(getInput);
                 Console.WriteLine(getInput);
+
+                MessageBox.Show("File Created Successfully in My Documents Folder" +  "\n" + docPath + "\\" +  FrmFileName.SetFileName);
             }
         }
     }
