@@ -30,6 +30,7 @@
         {
             this.txtFileName = new System.Windows.Forms.TextBox();
             this.btnOkay = new System.Windows.Forms.Button();
+            this.label1 = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // txtFileName
@@ -42,18 +43,31 @@
             // 
             // btnOkay
             // 
+            this.btnOkay.BackColor = System.Drawing.Color.Chocolate;
             this.btnOkay.Location = new System.Drawing.Point(174, 193);
             this.btnOkay.Name = "btnOkay";
             this.btnOkay.Size = new System.Drawing.Size(75, 23);
             this.btnOkay.TabIndex = 2;
-            this.btnOkay.Text = "Create";
-            this.btnOkay.UseVisualStyleBackColor = true;
+            this.btnOkay.Text = "Okay";
+            this.btnOkay.UseVisualStyleBackColor = false;
+            this.btnOkay.Click += new System.EventHandler(this.btnOkay_Click);
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(98, 40);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(85, 13);
+            this.label1.TabIndex = 3;
+            this.label1.Text = "Enter File Name:";
             // 
             // FrmFileName
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.Sienna;
             this.ClientSize = new System.Drawing.Size(414, 301);
+            this.Controls.Add(this.label1);
             this.Controls.Add(this.btnOkay);
             this.Controls.Add(this.txtFileName);
             this.Name = "FrmFileName";
@@ -67,5 +81,6 @@
 
         private System.Windows.Forms.TextBox txtFileName;
         private System.Windows.Forms.Button btnOkay;
+        private System.Windows.Forms.Label label1;
     }
 }
